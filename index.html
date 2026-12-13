@@ -335,49 +335,61 @@
         }
 
         .project-item-body {
-            padding: 0 0 16px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+            gap: 28px;
+            align-items: start;
+            padding-bottom: 20px;
         }
 
-        .project-detail-list {
+        .project-description h3 {
+            margin: 0 0 4px;
+            font-size: 15px;
+        }
+
+        .project-description p {
             margin: 0;
-            padding: 0;
-            list-style: none;
+            font-size: 14px;
+            line-height: 1.8;
+            color: #374151;
         }
 
-        .project-detail-list li {
-            position: relative;
-            padding-left: 1.2em;
-            margin: 0.25em 0;
-            line-height: 1.6;
+        .project-description p + h3 {
+            margin-top: 16px;
         }
 
-        .project-detail-list li::before {
-            content: "•";
-            position: absolute;
-            left: 0;
-            top: 0;
-            color: gray;
-            font-weight: bold;
-        }
-
-        .project-note {
-            margin: 0;
-            font-size: 13px;
-            color: var(--text-sub);
-            line-height: 1.7;
+        .project-figures {
+            display: grid;
+            gap: 18px;
         }
 
         .project-figure {
-            width: min(100%, 720px);
-            margin: 0.9rem auto 0;
-        }
-
-        .project-thumb-inline {
             display: block;
             width: 100%;
-            height: 100%;
-            object-fit: contain;
-            object-position: center;
+            padding: 0;
+            border: 0;
+            background: none;
+            cursor: zoom-in;
+            font: inherit;
+            font-size: 12px;
+            color: var(--text-sub);
+        }
+
+        .project-figure:hover, .project-figure:focus-visible {
+            color: var(--accent);
+        }
+
+        .project-figure img {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin-bottom: 6px;
+        }
+
+        .image-lightbox__img.is-diagram {
+            width: min(100%, 1600px);
+            max-width: none;
+            background: white;
         }
 
         /* 进度条样式 */
@@ -415,6 +427,11 @@
                 padding: 18px;
             }
 
+            .project-item-body {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 20px;
+            }
+
             .image-lightbox {
                 padding: 14px;
             }
@@ -422,6 +439,18 @@
             .image-lightbox__img {
                 max-height: 82vh;
                 border-radius: 10px;
+            }
+
+            .image-lightbox:has(.is-diagram) {
+                justify-content: flex-start;
+                overflow: auto;
+                overscroll-behavior: contain;
+            }
+
+            .image-lightbox__img.is-diagram {
+                flex: none;
+                width: max(100%, min(1200px, 160vh));
+                margin: auto;
             }
         }
 
@@ -487,18 +516,7 @@
                     note.shujie.cc ↗
                 </a>
                 <p style="margin: 0; font-size: 13px; color: var(--text-sub); line-height: 1.6;">
-                    记录学术笔记与技术实践的个人知识库（迁移重构中）
-                </p>
-            </div>
-
-            <div class="card note-card-small">
-                <span class="label">Personal Dictionary</span>
-                <a href="https://eng.shujie.cc" target="_blank"
-                    style="color: var(--accent); font-family:'JetBrains Mono'; font-size: 18px; font-weight: 800; display: block; margin-bottom: 8px;">
-                    eng.shujie.cc ↗
-                </a>
-                <p style="margin: 0; font-size: 13px; color: var(--text-sub); line-height: 1.6;">
-                    基于 Link-ual Log 构建的个人词典
+                    个人笔记本，收录学术笔记和技术实践。
                 </p>
             </div>
 
@@ -534,47 +552,13 @@
                 <details class="project-item">
                     <summary class="project-item-head">
                         <div class="project-summary-main">
-                            <h2>Link-ual Log: 为外语学习者设计的数据采集与记忆调度工具集</h2>
-                            <div class="project-summary-tags">
-                                <span class="chip chip-purple"><span class="chip-text">个人项目</span></span>
-                                <span class="chip"><span class="chip-text">LLM 应用开发</span></span>
-                                <span class="chip"><span class="chip-text">油猴脚本</span></span>
-                                <span class="chip"><span class="chip-text">QQ Bot</span></span>
-                                <a class="chip chip-link" href="https://github.com/gsjz/linkualog" target="_blank">
-                                    <img class="chip-link-icon chip-link-icon-github" src="assets/icon/github.svg" alt="" aria-hidden="true" />
-                                    <span class="chip-text">[仓库]</span>
-                                    <span class="chip-link-arrow" aria-hidden="true">↗</span>
-                                </a>
-                            </div>
-                            <p class="project-summary-note">三端采集、词条结构与复习调度打通了从记录到回顾的完整词汇工作流。</p>
-                        </div>
-                        <span class="project-summary-date">(2026.03 - 2026.04)</span>
-                    </summary>
-                    <div class="project-item-body">
-                        <ul class="project-detail-list">
-                            <li>
-                                <strong>多端采集与分发</strong>：统一浏览器插件、网页端、QQ Bot 等多入口采集数据，设计标准化词条结构（包含例句、来源、时间戳、重点词位置与复习记录），基于 Docker 将后端部署到轻量云服务器，基于 Git 追踪数据变更，以及 GitHub Actions 持续部署公开静态站点，支撑生词采集、整理与复习的完整数据流转。
-                            </li>
-                            <li>
-                                <strong>开发浏览器插件</strong>：基于 vite-plugin-monkey 搭建现代化用户脚本工程，使浏览器插件开发支持 React、组件化拆分、模块化目录组织；抽象视频平台 Adapter 以适配多站点环境；实现字幕同步与定位（索引维护、相邻判断、二分检索），并通过分批渲染优化长列表性能，选词自动关联上下文，实现无痛采集。
-                            </li>
-                            <li>
-                                <strong>体验与记忆调度优化</strong>：优化“加词-精修-复习”低摩擦学习路径，降低心智成本；用大模型语义评分用户回忆结果，结合遗忘曲线与熟悉度反馈动态调整复习间隔，并通过 QQ Bot 提醒、查询提升任务可达性。
-                            </li>
-                        </ul>
-                        <div class="project-figure">
-                            <img class="project-thumb-inline" src="assets/linkualog-architecture.svg" alt="Link-ual Log 项目缩略图">
-                        </div>
-                    </div>
-                </details>
-
-                <details class="project-item">
-                    <summary class="project-item-head">
-                        <div class="project-summary-main">
                             <h2>个人笔记本</h2>
                             <div class="project-summary-tags">
                                 <span class="chip chip-purple"><span class="chip-text">个人项目</span></span>
                                 <span class="chip"><span class="chip-text">CI/CD</span></span>
+                                <span class="chip"><span class="chip-text">LLM 应用开发</span></span>
+                                <span class="chip"><span class="chip-text">油猴脚本</span></span>
+                                <span class="chip"><span class="chip-text">QQ Bot</span></span>
                                 <a class="chip chip-link" href="https://note.shujie.cc/" target="_blank">
                                     <img class="chip-link-icon" src="assets/icon/chrome.svg" alt="" aria-hidden="true" />
                                     <span class="chip-text">[公开页面]</span>
@@ -586,13 +570,30 @@
                                     <span class="chip-link-arrow" aria-hidden="true">↗</span>
                                 </a>
                             </div>
-                            <p class="project-summary-note">通过子集导出 workflow 分离私有仓库与公开仓库，串起本地编写、热重载预览和同步发布。</p>
+                            <p class="project-summary-note">用一个仓库管理学习笔记和 Linkual Log 词库。公开站点分享笔记，私有站点支持采集和复习生词。</p>
                         </div>
                         <span class="project-summary-date">(长期)</span>
                     </summary>
                     <div class="project-item-body">
-                        <div class="project-figure">
-                            <img class="project-thumb-inline" src="assets/notebook-workflow.svg" alt="个人笔记本工作流示意图">
+                        <div class="project-description">
+                            <h3>笔记编写与发布</h3>
+                            <p>用 Markdown 编写笔记，通过 Zensical 实时预览。推送后，GitHub Actions 将公开笔记和 Linkual Log、KnoTodo 的源码同步到公开仓库。GitHub Pages 只发布公开笔记。</p>
+                            <h3>Linkual Log 词汇采集</h3>
+                            <p>用 React 和 vite-plugin-monkey 开发油猴脚本，适配 YouTube 和哔哩哔哩的字幕。选中生词时，脚本会一起保存例句、视频来源和时间戳。网页端和 QQ Bot 也支持从图片、PDF 中提取生词。</p>
+                            <h3>结合语境复习</h3>
+                            <p>复习时可以从例句跳回原视频。大模型根据上下文评估回忆结果，系统结合历史表现和熟悉度反馈，调整下次复习的时间。</p>
+                            <h3>私有服务</h3>
+                            <p>用 Docker Compose 部署笔记预览、词库、待办和 QQ Bot。词条、例句、来源、复习记录、聊天会话和上传文件仅保存在私有服务中。</p>
+                        </div>
+                        <div class="project-figures">
+                            <button class="project-figure" type="button" aria-label="放大个人笔记本发布流程图">
+                                <img src="assets/notebook-workflow.svg" alt="个人笔记本从本地编写到公开发布的流程">
+                                个人笔记本发布流程
+                            </button>
+                            <button class="project-figure" type="button" aria-label="放大 Linkual Log 架构图">
+                                <img src="assets/linkualog-architecture.svg" alt="Linkual Log 的采集入口、词库服务与复习流程">
+                                Linkual Log 服务架构
+                            </button>
                         </div>
                     </div>
                 </details>
@@ -649,12 +650,18 @@
         const lightboxImage = lightbox.querySelector(".image-lightbox__img");
         const lightboxClose = lightbox.querySelector(".image-lightbox__close");
 
-        function openLightbox(image) {
+        let previewTrigger;
+
+        function openLightbox(image, trigger = image) {
+            previewTrigger = trigger;
+            lightboxImage.classList.toggle("is-diagram", trigger.classList.contains("project-figure"));
             lightboxImage.src = image.currentSrc || image.src;
             lightboxImage.alt = image.alt || "";
             lightbox.classList.add("is-open");
+            lightbox.scrollLeft = 0;
             lightbox.setAttribute("aria-hidden", "false");
             document.body.style.overflow = "hidden";
+            lightboxClose.focus();
         }
 
         function closeLightbox() {
@@ -662,10 +669,15 @@
             lightbox.setAttribute("aria-hidden", "true");
             lightboxImage.src = "";
             document.body.style.overflow = "";
+            previewTrigger?.focus({ preventScroll: true });
         }
 
         document.querySelectorAll(".zoomable-image").forEach((image) => {
             image.addEventListener("click", () => openLightbox(image));
+        });
+
+        document.querySelectorAll(".project-figure").forEach((button) => {
+            button.addEventListener("click", () => openLightbox(button.querySelector("img"), button));
         });
 
         lightbox.addEventListener("click", (event) => {

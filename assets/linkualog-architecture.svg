@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1800" height="920" viewBox="0 20 1800 920" role="img" aria-labelledby="title desc">
   <title id="title">Linkual Log Deployment Architecture</title>
-  <desc id="desc">Deployment-oriented architecture diagram for Linkual Log, centered on a lightweight cloud server physical instance with Nginx, Docker Compose services, JSON data volumes, client entrypoints, external LLM API, Git, and Zensical static website generation.</desc>
+  <desc id="desc">Linkual Log 通过浏览器插件、网页和 QQ Bot 采集词汇。词库与复习记录仅保存在私有服务中，GitHub Pages 只发布公开笔记。</desc>
   <defs>
     <style>
       text {
@@ -377,13 +377,13 @@
     <rect class="server-shell" width="930" height="790" rx="8" />
     <rect class="server-header" width="930" height="74" clip-path="url(#server-clip)" />
     <path class="resume-rule" d="M22 70 H908" />
-    <text class="section-title" x="28" y="36">轻量云服务器实例</text>
+    <text class="section-title" x="28" y="36">个人笔记本 · 词汇服务</text>
     <text class="node-subtitle" x="28" y="58">Nginx + Docker Compose + JSON 数据卷</text>
     <g id="nginx" transform="translate(34 106)">
       <rect class="zone-edge" width="862" height="84" rx="8" />
       <use href="#logo-nginx" x="26" y="20" width="44" height="44" />
       <text class="node-title" x="88" y="35">Nginx 反向代理</text>
-      <text class="node-subtitle" x="88" y="60">公网域名 / HTTPS / 端口转发</text>
+      <text class="node-subtitle" x="88" y="60">统一域名 / 按路径转发</text>
     </g>
     <g id="docker-compose" transform="translate(34 222)">
       <rect class="zone-docker" width="862" height="548" rx="8" />
@@ -391,7 +391,7 @@
       <path class="resume-rule" d="M22 88 H840" />
       <use href="#logo-docker" x="28" y="23" width="58" height="58" />
       <text class="section-title" x="108" y="40">Docker Compose 封装层</text>
-      <text class="node-subtitle mono" x="108" y="66">docker-compose.yml</text>
+      <text class="node-subtitle mono" x="108" y="66">compose.yaml</text>
       <g id="master-container" transform="translate(26 100)">
         <rect class="node node-service" width="510" height="226" rx="8" />
         <text class="node-title" x="24" y="36">master-server 容器</text>
@@ -469,7 +469,7 @@
       <rect class="node node-build" width="264" height="122" rx="8" />
       <use href="#logo-zensical" x="20" y="35" width="50" height="50" />
       <text class="node-title" x="84" y="46">Zensical 静态站</text>
-      <text class="node-subtitle" x="84" y="74">静态词库站点</text>
+      <text class="node-subtitle" x="84" y="74">公开笔记</text>
       <text class="node-subtitle" x="84" y="98">GitHub Pages</text>
     </g>
   </g>
